@@ -1,7 +1,7 @@
 #!/bin/bash
 # build命令
 # docker build -t node:cnpm .
-name=eventsOfAmber
+name=primarySchoolMathematics
 
 docker stop $name
 docker rm $name
@@ -14,4 +14,4 @@ docker run -it \
 --network=nginxNet \
 --restart=always \
 --user=node \
-node:eggjs
+node:yarn

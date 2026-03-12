@@ -3,7 +3,7 @@
 #FROM arm32v6/node:current-alpine
 # for x86 & x64
 # FROM node:12.13-alpine
-FROM node:lts-alpine
+FROM hub.rat.dev/library/node:lts-alpine
 # FROM node:18.12.0-alpine3.16
 #维护者信息 dr
 #镜像的操作指令
@@ -16,10 +16,15 @@ RUN apk add tzdata && \
     cp /usr/share//zoneinfo/Asia/Shanghai /etc/localtime && \
     echo "Asia/Shanghai" > /etc/timezone && \
     apk del tzdata
+
 #nodeJS降级
-RUN npm install n -g --registry=https://registry.npm.taobao.org \
-    # && n 12.13.0 \    
-    && npm install -g cnpm --registry=https://registry.npm.taobao.org
+# 先设置全局镜像
+RUN npm config set registry https://registry.npmmirror.com 
+#升级最新版
+RUN npm install -g npm@latest
+
+RUN npm install -g n cnpm \\
+    && npm cache clean --force
 #升级node 适配eggjs(node^16)
 # RUN export N_NODE_MIRROR=https://npmmirror.com/mirrors/node && \
 #     n lts_latest
